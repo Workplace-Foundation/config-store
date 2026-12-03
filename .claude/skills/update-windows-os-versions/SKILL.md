@@ -11,7 +11,37 @@ unattended. Never bulk-apply changes without walking through them as
 described below. Covers Windows only - see the separate
 `update-apple-os-versions` skill for macOS/iOS/iPadOS.
 
-## 0. Repo hygiene (do this first, every time)
+## 0. The gate: wait for the CURRENT month's Patch Tuesday, then apply LAST month's level
+
+**Check this FIRST, before anything else — before repo hygiene, before
+creating a branch.**
+
+**Standing rule, confirmed by the user.** Two separate things, don't
+conflate them:
+
+- **The gate (when to run this check at all)**: the current month's own
+  Patch Tuesday (second Tuesday) must have already passed. Compute that
+  date first, before anything else. If today is before it, **stop here -
+  do not fetch builds, do not propose anything, do not create a branch**.
+  Say plainly that the gate hasn't opened yet and name the date it will.
+  (This was gotten wrong once: on 2026-12-03, the check started on the
+  assumption "it's December, so apply November's level" without checking
+  that December's own Patch Tuesday - 2026-12-08 - had passed yet. It
+  hadn't, so the check should not have started that day at all.)
+- **The level to apply (once the gate is open)**: month N-1's regular
+  (second-Tuesday) Patch Tuesday level - e.g. once December's Patch
+  Tuesday has passed, apply *November's* level, not December's own (which
+  only just released and hasn't had a cycle to prove stable). Don't ask
+  which level to use - this part is settled.
+
+(The only thing to ask about is the *year* boundary - confirm if genuinely
+ambiguous, e.g. January applying December of the *previous* year.)
+
+Compute the *target* month's (month N-1's) exact Patch Tuesday date too,
+separately from the gate date, before searching for builds, so you don't
+accidentally pick up an out-of-band or a later month's release.
+
+## 1. Repo hygiene (once the gate is open)
 
 ```
 git status --short                    # must be clean before switching
@@ -26,19 +56,6 @@ Use today's actual date for the branch name. Only delete local branches that
 `git merge-base --is-ancestor <branch> main` confirms are merged — never
 force. Keep this as its own branch/PR, separate from any Apple update done
 the same day.
-
-## 1. The one-month-lag rule
-
-**Standing rule, confirmed by the user**: in month N, apply month N-1's
-regular (second-Tuesday) Patch Tuesday level. E.g. in November, apply
-October's level; in December, November's; and so on. Don't ask which level
-to use each time - this is settled. (The only thing to ask about is the
-*year* boundary - confirm if genuinely ambiguous, e.g. January applying
-December of the *previous* year.)
-
-Compute the target month's exact Patch Tuesday date (second Tuesday) before
-searching for builds, so you don't accidentally pick up an out-of-band or a
-later month's release.
 
 ## 2. Read current state
 
@@ -64,7 +81,7 @@ sections, and `Windows-Notification-Template-Text.CU-month`.
 For every tracked key (Windows10: 22H2; Windows11: 22H2, 23H2, 24H2, 25H2,
 any Beta/Experimental entries, 26H2, 26H1, Future):
 
-1. Find that channel's regular build for the target month (see step 1).
+1. Find that channel's regular build for the target month (see step 0).
 2. If unchanged: state "no change" and move on (still show it, don't skip
    silently).
 3. If changed: present old → new with the KB number and release date, cite
@@ -72,10 +89,21 @@ any Beta/Experimental entries, 26H2, 26H1, Future):
 4. Watch for these gotchas:
    - **Frozen/EoS channels**: `Windows11.22H2` is frozen (End of Servicing)
      - never propose a bump for it without the user raising it first.
-   - **A channel reaching its own EoS mid-cycle** (e.g. 24H2 Home/Pro EoS on
-     2026-10-13): flag it explicitly and ask whether to freeze the key (like
-     22H2) or keep bumping it (e.g. because the fleet is Enterprise/Education,
-     which is serviced longer) - don't assume either way.
+   - **A channel reaching its own EoS mid-cycle** - two different shapes,
+     check Microsoft's own release-information page
+     (`learn.microsoft.com/en-us/windows/release-health/windows11-release-information`)
+     for the exact per-edition columns rather than assuming either:
+     - **Partial** (e.g. 24H2 Home/Pro EoS on 2026-10-13, Enterprise/
+       Education continuing to 2027-10-12): flag it and ask whether to
+       freeze the key (like 22H2) or keep bumping it (e.g. because the
+       fleet is Enterprise/Education) - don't assume either way.
+     - **Full** (e.g. 23H2: both the Home/Pro column *and* the Enterprise/
+       Education column say "End of updates" as of 2026-11-10/13): there's
+       no "keep bumping" option here, every edition is done. Freeze the key
+       at its actual final build (check the release-information page's
+       "Latest build" column - it may be a later out-of-band release, not
+       the last regular Patch Tuesday one) and say so plainly, same
+       treatment as 22H2.
    - **Hotpatch-affected channels (24H2/25H2/26H2)**: see step 5, don't skip
      the baseline-month check.
    - **Insider channel branch changes**: an Insider channel (Beta,
