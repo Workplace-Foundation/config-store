@@ -1,8 +1,8 @@
 {
     "Windows10": {
         "22H2": {
-            "Build": "10.0.19045.7807",
-            "_comment": "set on 2026-11-11, was 7725, 7807 is October regular Patch Tuesday (2026-10-13, KB5126657)"
+            "Build": "10.0.19045.7846",
+            "_comment": "set on 2026-12-09, was 7807, 7846 is November regular Patch Tuesday (2026-11-10, KB5131096)"
         }
     },
     "Windows11": {
@@ -11,36 +11,36 @@
             "_comment": "set on 2025-11-13, 6060 is 2025-10 and End of servicing"
         },
         "23H2": {
-            "Build": "10.0.22631.7652",
-            "_comment": "set on 2026-11-11, was 7582, 7652 is October regular Patch Tuesday (2026-10-13, KB5126653)"
+            "Build": "10.0.22631.7711",
+            "_comment": "set on 2026-12-09, was 7652, 7711 is November regular Patch Tuesday (2026-11-10, KB5131087). NOT end of updates - confirmed still receiving regular monthly builds (2026-12 B exists, 22631.7783/KB5134650); an earlier automated page-fetch wrongly reported 23H2 as fully frozen, corrected via user screenshot"
         },
         "24H2": {
-            "Build": "10.0.26100.9711",
-            "_comment": "set on 2026-11-11, was 9445, 9711 is October regular Patch Tuesday (2026-10-13, KB5127648); 2026-10-13 was EoS for 24H2 Home/Pro, but our fleet is Enterprise (serviced through Oct 2027) so this key keeps getting bumped monthly"
+            "Build": "10.0.26100.9911",
+            "_comment": "set on 2026-12-09, was 9711, November was a hotpatch (non-baseline) month (KB5132043, 2026-11-10) - using the lower hotpatch build, not the regular 9974 (KB5132061); fleet is Enterprise (serviced through Oct 2027) so this key keeps getting bumped monthly"
         },
         "25H2": {
-            "Build": "10.0.26200.9711",
-            "_comment": "set on 2026-11-11, was 9445, 9711 is October regular Patch Tuesday (2026-10-13, KB5127648)"
+            "Build": "10.0.26200.9911",
+            "_comment": "set on 2026-12-09, was 9711, November was a hotpatch (non-baseline) month (KB5132043, 2026-11-10) - using the lower hotpatch build, not the regular 9974 (KB5132061)"
         },
         "25H2-Beta": {
             "Build": "10.0.26220.9606",
             "_comment": "set on 2026-10-14, frozen here - branch 26220 retired 2026-11-06, Beta channel moved to branch 26320 via enablement package (same mechanism as a normal feature-update flip, delivered through ordinary Windows Update - any device still here upgrades to 26320 on its own, not stuck). TODO: remove this key entirely once confirmed no device is still reporting 26220"
         },
         "26H2-Beta26320": {
-            "Build": "10.0.26320.9877",
-            "_comment": "set on 2026-11-11, new entry - Beta channel moved to branch 26320 on 2026-11-06 via enablement package (from 25H2-Beta's branch 26220, now frozen/retired above); 9877 is latest flight (2026-11-09)"
+            "Build": "10.0.26320.10022",
+            "_comment": "set on 2026-12-09, was 9877, 10022 is the 2026-11-20 flight - NOT the newest announced (10137, 2026-12-04), since real devices in the c4a8 tenant are confirmed still at 10022 per Intune compliance report; bumping to the unconfirmed newer flight would falsely fail currently-compliant devices"
         },
         "26H2": {
-            "Build": "10.0.26300.9711",
-            "_comment": "set on 2026-11-11, was 9457, 9711 is October regular Patch Tuesday (2026-10-13, KB5127648)"
+            "Build": "10.0.26300.9911",
+            "_comment": "set on 2026-12-09, was 9711, November was a hotpatch (non-baseline) month (KB5132043, 2026-11-10) - using the lower hotpatch build, not the regular 9974 (KB5132061)"
         },
         "26H1": {
-            "Build": "10.0.28000.3231",
-            "_comment": "set on 2026-11-11, was 2954, 3231 is October regular Patch Tuesday (2026-10-13, KB5127646)"
+            "Build": "10.0.28000.3501",
+            "_comment": "set on 2026-12-09, was 3231, 3501 is November regular Patch Tuesday (2026-11-10, KB5132059)"
         },
         "26H2-Beta26340": {
-            "Build": "10.0.26340.9882",
-            "_comment": "set on 2026-11-11, was 9616, latest Experimental channel flight (2026-11-06)"
+            "Build": "10.0.26340.10032",
+            "_comment": "set on 2026-12-09, was 9882, 2026-11-20 flight - not the newest announced (10147, 2026-12-04, too new); no devices currently on this branch, but kept to the same cautious cadence as 26H2-Beta26320"
         },
         "Future": {
             "Build": "10.0.28001.0",
@@ -49,9 +49,9 @@
     },
     "Windows-Notification-Template-Text": {
         "CU-month": {
-            "de-de": "October 2026 Patch",
-            "en-us": "October 2026 patch",
-            "_comment": "set on 2026-11-11, was September 2026"
+            "de-de": "November 2026 Patch",
+            "en-us": "November 2026 patch",
+            "_comment": "set on 2026-12-09, was October 2026"
         }
     },
     "Android": {
