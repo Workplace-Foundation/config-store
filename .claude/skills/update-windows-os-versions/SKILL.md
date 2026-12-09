@@ -97,15 +97,37 @@ any Beta/Experimental entries, 26H2, 26H1, Future):
        Education continuing to 2027-10-12): flag it and ask whether to
        freeze the key (like 22H2) or keep bumping it (e.g. because the
        fleet is Enterprise/Education) - don't assume either way.
-     - **Full** (e.g. 23H2: both the Home/Pro column *and* the Enterprise/
-       Education column say "End of updates" as of 2026-11-10/13): there's
-       no "keep bumping" option here, every edition is done. Freeze the key
-       at its actual final build (check the release-information page's
+     - **Full** (both editions columns say "End of updates"): **before
+       concluding this and freezing the key, verify it twice.** An
+       automated fetch of this exact page has twice reported a channel
+       (23H2) as fully, permanently frozen while *missing a real table
+       row* showing it still received a regular monthly build the next
+       month - caught only because the user screenshotted the live page.
+       "This channel will never update again" is a high-stakes, hard-to-
+       un-ring claim (it stops enforcing any future minimum at all), so:
+       re-fetch and re-read the specific version's own release-history
+       table (not just the summary table) before trusting an "End of
+       updates" reading, and if anything about the fetch felt incomplete
+       or the page has collapsible/expandable table UI, say so and ask the
+       user to confirm visually rather than asserting the freeze. Only
+       once confirmed: freeze the key at its actual final build (check the
        "Latest build" column - it may be a later out-of-band release, not
        the last regular Patch Tuesday one) and say so plainly, same
        treatment as 22H2.
    - **Hotpatch-affected channels (24H2/25H2/26H2)**: see step 5, don't skip
      the baseline-month check.
+   - **Insider channel builds - prefer real device telemetry over the
+     newest announced flight.** The Windows Insider blog announcing a
+     build doesn't mean every enrolled device has it yet - there's no
+     per-device rollout feed to check this against (unlike Apple's GDMF
+     `SupportedDevices`), but if the user has real fleet data (an Intune
+     compliance report, a device list, etc.) showing devices still on an
+     older flight, use *that* build as the proposal instead of the newest
+     announced one - bumping past what real devices have actually reached
+     would mark currently-compliant devices non-compliant. If the user
+     has no device data for a given channel (e.g. nothing currently
+     enrolled), ask whether to still hold back a cycle rather than jumping
+     straight to the newest flight, rather than assuming either way.
    - **Insider channel branch changes**: an Insider channel (Beta,
      Experimental) can have its underlying build-number branch retired and
      moved to a new one mid-cycle (this happened in November 2026: Beta
