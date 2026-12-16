@@ -132,6 +132,23 @@ current "newest", Future):
        symptom. In that situation, do not bump compliance to the newer-but-
        narrower build - say so explicitly and hold at the current build
        until a release covers every device the current build does.
+     - **Exception: a device capable of a HIGHER major is not a
+       regression.** Before treating a coverage drop within one major as
+       blocking, check whether the missing devices appear in a *higher*
+       major's device list (e.g. is a device only on `iOSiPadOS.26`'s old
+       build also listed under `27`'s current build?). If yes, bumping the
+       lower major's floor past what that device can reach is *correct*,
+       not a regression - the compliance goal is "not outdated," not
+       "reachable without leaving the current major." A device that can
+       move to a newer major but hasn't should fail compliance on the old
+       major precisely to push it to upgrade; once it does move, it's
+       evaluated under the newer major's (already-met) floor instead. This
+       happened in practice: 81 mainstream iOS devices stayed reachable
+       only up to `26.7.3` while a `26.7.4` build existed solely for 14
+       legacy iPads incapable of major 27 - but all 81 were confirmed
+       capable of `27.x`, so `26`'s floor correctly moved to `26.7.4`
+       anyway. Only devices with **no** higher-major path at all count
+       toward "don't bump" under the regression rule above.
    - **Channel status changes**: if a macOS entry you're tracking as a
      preview/Release-Preview-style build has actually gone GA, say so
      explicitly and ask whether to repurpose the key rather than silently
